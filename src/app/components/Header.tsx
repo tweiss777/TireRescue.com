@@ -24,6 +24,9 @@ export function Header(props: IProps) {
         <li onClick={props.handleScrollToAbout} className="hover:text-primary transition-colors">
           About
         </li>
+        <li className="hover:text-primary transition-colors">
+          Schedule
+        </li>
       </ul>
     </nav>
   }
