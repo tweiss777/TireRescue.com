@@ -34,7 +34,7 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <Header
-        handleScrollToServiceArea={handleScrollToServices}
+        handleScrollToServiceArea={handleScrollToServiceArea}
         handleScrollToAbout={handleScrollToAbout}
         handleScrollToServices={handleScrollToServices}
       />
