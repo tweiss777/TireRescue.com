@@ -6,7 +6,7 @@ import {useNavigate} from "react-router";
 export function Hero() {
   const navigate = useNavigate()
   function handleScrollToService() {
-    navigate('/#navigate')
+    navigate('/#services')
   }
   return (
     <section className="relative bg-black text-white py-20 md:py-32">
