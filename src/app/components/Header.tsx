@@ -2,30 +2,29 @@ import { Phone, Menu } from "lucide-react";
 import { Button } from "./ui/button";
 import {useState} from "react";
 import {phone} from "@/app/components/utils/phone";
+import { Link } from 'react-router'
 
 
-type IProps = {
-  handleScrollToAbout: () => void
-  handleScrollToServices: () => void
-  handleScrollToServiceArea: () => void
-}
-
-export function Header(props: IProps) {
+export function Header() {
   const [showMenu, setShowMenu] = useState<boolean>(false);
   function renderMenu(){
     return <nav className="flex gap-6">
       <ul className={'flex gap-4 flex-col sm:flex-row'}>
-        <li onClick={props.handleScrollToServices} className="hover:text-primary transition-colors">
-          Services
-        </li>
-        <li onClick={props.handleScrollToServiceArea} className="hover:text-primary transition-colors">
-          Service Area
-        </li>
-        <li onClick={props.handleScrollToAbout} className="hover:text-primary transition-colors">
-          About
+        <li className="hover:text-primary transition-colors">
+          <Link to="/#services">Services</Link>
         </li>
         <li className="hover:text-primary transition-colors">
-          Schedule
+          <Link to="/#area">Service Area</Link>
+        </li>
+        <li className="hover:text-primary transition-colors">
+         <Link to="/#about">
+          About
+         </Link>
+        </li>
+        <li className="hover:text-primary transition-colors">
+          <Link to="/schedule">
+            Schedule
+          </Link>
         </li>
       </ul>
     </nav>

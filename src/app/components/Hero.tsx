@@ -1,16 +1,13 @@
 import { Phone, Clock } from "lucide-react";
 import { Button } from "./ui/button";
 import { phone } from '@/app/components/utils/phone'
+import {useNavigate} from "react-router";
 
-type HeroProps = {
-  invokeScrollToService: () => void
-}
-
-export function Hero(props: HeroProps ) {
-  function handleScrollToServices(){
-    props.invokeScrollToService()
+export function Hero() {
+  const navigate = useNavigate()
+  function handleScrollToService() {
+    navigate('/#navigate')
   }
-
   return (
     <section className="relative bg-black text-white py-20 md:py-32">
       <div className="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/70"></div>
@@ -38,7 +35,7 @@ export function Hero(props: HeroProps ) {
               Call Now: { phone }
             </Button>
             <Button
-              onClick={handleScrollToServices}
+              onClick={handleScrollToService}
               size="lg"
               variant="outline"
               className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-black text-lg px-8 py-6"
