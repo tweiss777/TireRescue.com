@@ -1,3 +1,4 @@
+
 import {
   CircleDot,
   Zap,
@@ -7,7 +8,12 @@ import {
   Phone,
   Clock,
   Shield,
+  Settings,
+  Lightbulb,
+  Wind,
+  Droplet
 } from "lucide-react";
+
 import {
   Card,
   CardContent,
@@ -16,6 +22,9 @@ import {
   CardTitle,
   CardGroup,
 } from "./ui/card";
+import {
+  FishingHook
+} from "@/assets/svgs/FishingHook";
 import { Button } from "./ui/button";
 import {forwardRef} from "react";
 
@@ -115,8 +124,93 @@ const roadsideServices = [
       "Locked out of your car? We'll help you regain access quickly and safely.",
     features: ["No damage guarantee", "All car models", "Fast arrival"],
   },
+  {
+    icon: FishingHook,
+    title: "Towing Service",
+    price: "Starting at $100",
+    description:
+      "Professional towing service when your vehicle can't be repaired on-site or needs transport to a repair facility.",
+    features: [
+      "Safe vehicle transport",
+      "Professional drivers",
+      "All vehicle types",
+    ],
+  }
 ];
-
+const sparePartsServices = [
+  {
+    icon: Battery,
+    title: "Batteries",
+    price: "Starting at $120",
+    description:
+        "Quality replacement batteries for all vehicle types with professional installation and warranty.",
+    features: [
+      "Major brand batteries",
+      "Installation included",
+      "Warranty coverage",
+    ],
+  },
+  {
+    icon: Lightbulb,
+    title: "Headlights & Bulbs",
+    price: "Starting at $25",
+    description:
+        "Replacement headlights, taillights, and signal bulbs for improved visibility and safety.",
+    features: [
+      "All bulb types",
+      "Quick installation",
+      "Safety inspection",
+    ],
+  },
+  {
+    icon: Wind,
+    title: "Wiper Blades",
+    price: "Starting at $30",
+    description:
+        "High-quality wiper blade replacement for clear visibility in all weather conditions.",
+    features: [
+      "Premium brands",
+      "Perfect fit guaranteed",
+      "Seasonal options",
+    ],
+  },
+  {
+    icon: Droplet,
+    title: "Fluids & Filters",
+    price: "Starting at $40",
+    description:
+        "Essential fluids and filters including oil, coolant, and air filters for optimal performance.",
+    features: [
+      "Quality products",
+      "Multiple brands",
+      "Professional advice",
+    ],
+  },
+  {
+    icon: Settings,
+    title: "Fuses & Relays",
+    price: "Starting at $15",
+    description:
+        "Electrical fuses and relays to keep your vehicle's electrical system functioning properly.",
+    features: [
+      "All fuse types",
+      "Quick diagnosis",
+      "Immediate replacement",
+    ],
+  },
+  {
+    icon: CircleDot,
+    title: "Tires",
+    price: "Starting at $80",
+    description:
+        "New and quality used tires available for immediate installation at your location.",
+    features: [
+      "Multiple brands",
+      "All sizes available",
+      "Mobile installation",
+    ],
+  },
+];
 
 export const Services = forwardRef((_props,ref)=> {
   return (
@@ -221,6 +315,52 @@ export const Services = forwardRef((_props,ref)=> {
               );
             })}
           </CardGroup>
+
+          <div className="mb-12">
+            <h3 className="text-3xl font-bold mb-8 text-center">
+              Spare parts
+            </h3>
+            <CardGroup>
+              {sparePartsServices.map((service, index) => {
+                const Icon = service.icon;
+                return (
+                    <Card
+                        key={index}
+                        className="hover:shadow-xl transition-shadow border-2 hover:border-primary"
+                    >
+                      <CardHeader>
+                        <div className="flex items-start justify-between mb-4">
+                          <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                            <Icon className="h-8 w-8 text-black" />
+                          </div>
+                          <div className="text-right">
+                            <div className="text-xl font-bold text-primary">
+                              {service.price}
+                            </div>
+                          </div>
+                        </div>
+                        <CardTitle className="text-2xl">{service.title}</CardTitle>
+                        <CardDescription className="text-base">
+                          {service.description}
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <ul className="space-y-2">
+                          {service.features.map((feature, idx) => (
+                              <li key={idx} className="flex items-center gap-2">
+                                <div className="w-1.5 h-1.5 bg-primary rounded-full"></div>
+                                <span className="text-sm text-gray-600">
+                              {feature}
+                            </span>
+                              </li>
+                          ))}
+                        </ul>
+                      </CardContent>
+                    </Card>
+                );
+              })}
+            </CardGroup>
+          </div>
         </div>
 
         <div className="mt-16 text-center">
