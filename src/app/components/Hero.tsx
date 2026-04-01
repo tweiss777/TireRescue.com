@@ -1,6 +1,6 @@
 import { Phone, Clock } from "lucide-react";
 import { Button } from "./ui/button";
-import { phone } from '@/app/components/utils/phone'
+import { phone } from '@/app/utils/phone'
 import {useNavigate} from "react-router";
 
 export function Hero() {
@@ -32,7 +32,7 @@ export function Hero() {
           <div className="flex flex-col sm:flex-row gap-4">
             <Button size="lg" className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6">
               <Phone className="mr-2 h-5 w-5" />
-              Call Now: { phone }
+              Call Now: { phone }h
             </Button>
             <Button
               onClick={handleScrollToService}

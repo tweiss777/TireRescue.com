@@ -1,6 +1,6 @@
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
-import {phone} from "@/app/components/utils/phone";
-import {email} from "@/app/components/utils/email";
+import {phone} from "@/app/utils/phone";
+import {email} from "@/app/data/email";
 
 export function Footer() {
   return (
@@ -116,17 +116,17 @@ export function Footer() {
             <p className="text-gray-400 text-sm">
               © {new Date().getFullYear()} Tire Rescue. All rights reserved.
             </p>
-            <div className="flex gap-6 text-sm text-gray-400">
-              <a href="#" className="hover:text-primary transition-colors">
-                Privacy Policy
-              </a>
-              <a href="#" className="hover:text-primary transition-colors">
-                Terms of Service
-              </a>
-              <a href="#" className="hover:text-primary transition-colors">
-                Cookie Policy
-              </a>
-            </div>
+            {/*<div className="flex gap-6 text-sm text-gray-400">*/}
+            {/*  <a href="#" className="hover:text-primary transition-colors">*/}
+            {/*    Privacy Policy*/}
+            {/*  </a>*/}
+            {/*  <a href="#" className="hover:text-primary transition-colors">*/}
+            {/*    Terms of Service*/}
+            {/*  </a>*/}
+            {/*  <a href="#" className="hover:text-primary transition-colors">*/}
+            {/*    Cookie Policy*/}
+            {/*  </a>*/}
+            {/*</div>*/}
           </div>
         </div>
       </div>

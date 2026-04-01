@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "./ui/accordion";
-import { phone } from '@/app/components/utils/phone'
+import { phone } from '@/app/utils/phone'
 
 const faqs = [
   {

@@ -1,31 +1,49 @@
 import { Phone, Menu } from "lucide-react";
 import { Button } from "./ui/button";
 import {useState} from "react";
-import {phone} from "@/app/components/utils/phone";
+import {phone} from "@/app/utils/phone";
 import { Link } from 'react-router'
+import { router } from '@/app/router'
 
-
+type SectionRoute = {
+  name:string,
+  path: string
+}
 export function Header() {
   const [showMenu, setShowMenu] = useState<boolean>(false);
+  const root = router.routes.find(route => route.path === '/')
+
+  const sections = [
+    {
+     name: 'About',
+     path: '#about'
+    },
+    {
+      name: 'Service Areas',
+      path: '#area'
+    },
+    {
+      name: "Services",
+      path: "#services"
+    },
+  ]
   function renderMenu(){
     return <nav className="flex gap-6">
       <ul className={'flex gap-4 flex-col sm:flex-row'}>
-        <li className="hover:text-primary transition-colors">
-          <Link to="/#services">Services</Link>
-        </li>
-        <li className="hover:text-primary transition-colors">
-          <Link to="/#area">Service Area</Link>
-        </li>
-        <li className="hover:text-primary transition-colors">
-         <Link to="/#about">
-          About
-         </Link>
-        </li>
-        <li className="hover:text-primary transition-colors">
-          <Link to="/schedule">
-            Schedule
-          </Link>
-        </li>
+        {
+          sections.map((section, i) =>
+            <li key={i} className="hover:text-primary transition-colors">
+                <Link to={`/${section.path}`}>{section.name}</Link>
+            </li>
+          )
+        }
+        {
+          root?.children?.filter(route => route.path)?.map((route , i)=>
+              <li key={i} className="hover:text-primary transition-colors">
+                <Link to={route.path as string}>{route.path}</Link>
+              </li>
+          )
+        }
       </ul>
     </nav>
   }
@@ -52,7 +70,7 @@ export function Header() {
               </svg>
             </div>
             <div>
-              <h1 className="text-xl font-bold text-primary">Tire Rescue</h1>
+              <h1 className="text-xl font-bold text-primary">TireRescue.com</h1>
               <p className="text-xs text-gray-300">24/7 Roadside Assistance</p>
             </div>
           </div>

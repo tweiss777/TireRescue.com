@@ -1,39 +1,54 @@
 import { MapPin, CheckCircle } from "lucide-react";
 import { Card } from "./ui/card";
-import {forwardRef} from "react";
-
+import {forwardRef, useEffect } from "react";
+import { setOptions, importLibrary } from '@googlemaps/js-api-loader';
 const serviceLocations = [
   {
-    area: "Manhattan",
-    coverage: "All neighborhoods",
-  },
-  {
-    area: "Brooklyn",
-    coverage: "All neighborhoods",
-  },
-  {
-    area: "Queens",
-    coverage: "All neighborhoods",
-  },
-  {
-    area: "The Bronx",
-    coverage: "All neighborhoods",
-  },
-  {
-    area: "Staten Island",
-    coverage: "All neighborhoods",
+    area: "5 boroughs of NYC",
+    coverage: "Manhattan, Queens, Brooklyn, The Bronx, Staten Island"
   },
   {
     area: "Long Island",
-    coverage: "Nassau & Suffolk Counties",
-  },
-  {
-    area: "New Jersey",
-    coverage: "Northern NJ (Hudson, Bergen, Essex)",
+    coverage: "Nassau county & up to Huntington"
   },
 ];
 
 export const ServiceArea = forwardRef((_props, ref) => {
+  const googleMapsApiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
+  async function setupMap(){
+    setOptions({
+      key: googleMapsApiKey,
+      v: 'weekly',
+    });
+
+    // Load the Maps library.
+    const { Map } = (await importLibrary('maps'));
+    // Set map options.
+    const mapOptions = {
+      center: { lat: 40.7128, lng: -74.0060 },
+      zoom: 9,
+
+    };
+
+    const map = new Map(
+        document.getElementById('map') as HTMLElement,
+        mapOptions
+    );
+
+    map.data.loadGeoJson('/nyc-area.geojson')
+    map.data.setStyle({
+      strokeColor: "#FF0000",
+      strokeWeight: 2,
+      fillColor: "#FF0000",
+      fillOpacity: 0.1,
+    })
+
+  }
+  useEffect(() => {
+    (async () => {
+      await setupMap()
+    })()
+  },[])
   return (
     <section ref={ref} id="area" className="py-20 bg-gray-50">
       <div className="container mx-auto px-4">
@@ -49,27 +64,18 @@ export const ServiceArea = forwardRef((_props, ref) => {
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <Card className="overflow-hidden border-2">
             <div className="relative h-[500px] bg-gray-200">
-              <iframe
-                title="Service Area Map"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387193.30596073366!2d-74.25986548248684!3d40.69714941932609!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
-              ></iframe>
-              
-              {/* Overlay notice */}
-              <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-4 rounded-lg shadow-lg">
-                <p className="text-sm text-gray-600 flex items-start gap-2">
-                  <MapPin className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                  <span>
-                    <strong>Note:</strong> To enable full interactive map features, add your Google Maps API key.
-                    See documentation for setup instructions.
-                  </span>
-                </p>
-              </div>
+              <div id={'map'} style={{ width: '100%', height: '500px' }} />
+              {!googleMapsApiKey && (
+                <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-4 rounded-lg shadow-lg">
+                  <p className="text-sm text-gray-600 flex items-start gap-2">
+                    <MapPin className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Note:</strong> To enable full interactive map features, add your Google Maps API key.
+                      See documentation for setup instructions.
+                    </span>
+                  </p>
+                </div>
+              )}
             </div>
           </Card>
 

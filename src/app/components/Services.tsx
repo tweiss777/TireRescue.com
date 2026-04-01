@@ -27,6 +27,7 @@ import {
 } from "@/assets/svgs/FishingHook";
 import { Button } from "./ui/button";
 import {forwardRef} from "react";
+import {phone} from "@/app/utils/phone";
 
 const tireServices = [
   {
@@ -374,7 +375,7 @@ export const Services = forwardRef((_props,ref)=> {
               className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6"
             >
               <Phone className="mr-2 h-5 w-5" />
-              Call (555) 123-4567
+              Call {phone}
             </Button>
           </div>
         </div>

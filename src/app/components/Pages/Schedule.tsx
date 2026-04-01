@@ -5,8 +5,8 @@ import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/a
 import {useForm} from "react-hook-form";
 import {CalendarIcon, Mail, Phone, Send} from "lucide-react";
 import {Button} from "@/app/components/ui/button";
-import {phone} from "@/app/components/utils/phone";
-import {email} from "@/app/components/utils/email";
+import {phone} from "@/app/utils/phone";
+import {email} from "@/app/data/email";
 
 export default function Schedule() {
     const form = useForm({

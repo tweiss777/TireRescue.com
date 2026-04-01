@@ -1,6 +1,5 @@
 import {createBrowserRouter} from "react-router";
-import App from '@/app/App'
-import Schedule from '@/app/components/Pages/Schedule'
+import App from '@/app/data/App'
 import Home from "@/app/components/Pages/Home";
 const router = createBrowserRouter(
     [
@@ -12,10 +11,10 @@ const router = createBrowserRouter(
                     index: true,
                     Component: Home,
                 },
-                {
-                    path: 'schedule',
-                    Component: Schedule
-                }
+                // {
+                //     path: 'schedule',
+                //     Component: Schedule
+                // }
             ]
         }
     ]
