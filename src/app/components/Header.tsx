@@ -70,7 +70,7 @@ export function Header() {
               </svg>
             </div>
             <div>
-              <h1 className="text-xl font-bold text-primary">TireRescue.com</h1>
+              <h1 className="text-xl font-bold text-primary">AutoTireRescue.com</h1>
               <p className="text-xs text-gray-300">24/7 Roadside Assistance</p>
             </div>
           </div>
