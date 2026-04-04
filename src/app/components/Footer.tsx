@@ -84,7 +84,7 @@ export function Footer() {
               <li className="flex items-start gap-2">
                 <Phone className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold">{phone}</div>
+                  <a href={`tel:${phone}`}><div className="font-semibold">{phone}</div></a>
                   <div className="text-sm text-gray-400">24/7 Emergency Line</div>
                 </div>
               </li>

@@ -80,7 +80,7 @@ export function Header() {
             {renderMenu()}
             <Button className="bg-primary text-black hover:bg-primary/90">
               <Phone className="mr-2 h-4 w-4" />
-              Call Now: { phone }
+              <a href={`tel:${phone}`} >Call Now: { phone }</a>
             </Button>
           </div>
           <div className={`

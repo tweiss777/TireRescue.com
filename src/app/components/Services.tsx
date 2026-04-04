@@ -375,7 +375,9 @@ export const Services = forwardRef((_props,ref)=> {
               className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6"
             >
               <Phone className="mr-2 h-5 w-5" />
-              Call {phone}
+              <a href={`tel:${phone}`}>
+                Call {phone}
+              </a>
             </Button>
           </div>
         </div>
