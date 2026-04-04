@@ -156,3 +156,9 @@ sketch
 
 .idea
 # End of https://www.toptal.com/developers/gitignore/api/react,node
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
