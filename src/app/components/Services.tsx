@@ -229,7 +229,7 @@ export const Services = forwardRef((_props,ref)=> {
 
         {/* Tire Services */}
         <div className="mb-12">
-          <h3 className="text-3xl font-bold mb-8 text-center">Tire Services</h3>
+          <h2 className="text-3xl font-bold mb-8 text-center">Tire Services</h2>
           <CardGroup>
             {tireServices.map((service, index) => {
               const Icon = service.icon;
@@ -273,9 +273,9 @@ export const Services = forwardRef((_props,ref)=> {
         </div>
 
         <div className="mb-12">
-          <h3 className="text-3xl font-bold mb-8 text-center">
+          <h2 className="text-3xl font-bold mb-8 text-center">
             Roadside Assistance
-          </h3>
+          </h2>
           <CardGroup>
             {roadsideServices.map((service, index) => {
               const Icon = service.icon;
@@ -318,9 +318,9 @@ export const Services = forwardRef((_props,ref)=> {
           </CardGroup>
 
           <div className="mb-12">
-            <h3 className="text-3xl font-bold mb-8 text-center">
+            <h2 className="text-3xl font-bold mb-8 text-center">
               Spare parts
-            </h3>
+            </h2>
             <CardGroup>
               {sparePartsServices.map((service, index) => {
                 const Icon = service.icon;
