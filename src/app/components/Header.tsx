@@ -5,10 +5,6 @@ import {phone} from "@/app/utils/phone";
 import { Link } from 'react-router'
 import { router } from '@/app/router'
 
-type SectionRoute = {
-  name:string,
-  path: string
-}
 export function Header() {
   const [showMenu, setShowMenu] = useState<boolean>(false);
   const root = router.routes.find(route => route.path === '/')
@@ -71,7 +67,7 @@ export function Header() {
             </div>
             <div>
               <h1 className="text-xl font-bold text-primary">AutoTireRescue.com</h1>
-              <p className="text-xs text-gray-300">24/7 Roadside Assistance</p>
+              <h2 className="text-xs text-gray-300">Roadside Assistance, Tire Repair & Lockout Services</h2>
             </div>
           </div>
 
