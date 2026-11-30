@@ -1,5 +1,6 @@
 import { Phone, Clock } from "lucide-react";
 import { Button } from "./ui/button";
+import { phones } from '@/app/utils/phone'
 import {useNavigate} from "react-router";
 
 export function Hero() {
@@ -13,9 +14,21 @@ export function Hero() {
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 bg-primary text-black px-4 py-2 rounded-full mb-6">
-            <Clock className="h-4 w-4" />
-            <span className="font-semibold">24/7 Emergency Service Available</span>
+          <div className="flex flex-wrap items-center gap-3 mb-6">
+            <div className="inline-flex items-center gap-2 bg-primary text-black px-4 py-2 rounded-full">
+              <Clock className="h-4 w-4" />
+              <span className="font-semibold">24/7 Emergency Service Available</span>
+            </div>
+            {phones.map((phone) => (
+              <a
+                key={phone}
+                href={`tel:${phone.replace(/[\s()-]/g, '')}`}
+                className="inline-flex items-center gap-2 border-2 border-primary text-primary px-4 py-2 rounded-full font-semibold hover:bg-primary hover:text-black transition-colors"
+              >
+                <Phone className="h-4 w-4" />
+                {phone}
+              </a>
+            ))}
           </div>
           
           <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
@@ -28,13 +41,7 @@ export function Hero() {
             battery replacement, and lockout services across NYC, Long Island, and NJ.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Button asChild size="lg" className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6">
-              <a href="#contact">
-                <Phone className="mr-2 h-5 w-5" />
-                Call Now
-              </a>
-            </Button>
+          <div className="flex flex-col sm:flex-row sm:items-start gap-4">
             <Button
               onClick={handleScrollToService}
               size="lg"
