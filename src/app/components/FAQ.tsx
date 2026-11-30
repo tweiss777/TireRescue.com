@@ -4,7 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "./ui/accordion";
-import { phone } from '@/app/utils/phone'
+import { phones } from '@/app/utils/phone'
 
 const faqs = [
   {
@@ -125,12 +125,16 @@ export function FAQ() {
             <p className="text-gray-300 mb-6">
               Our friendly team is available 24/7 to answer any questions you may have
             </p>
-            <a
-              href={`tel:${phone.replace(/[\s()-]/g, '')}`}
-              className="inline-block bg-primary text-black px-8 py-3 rounded-lg font-bold hover:bg-primary/90 transition-colors"
-            >
-              Call Us: { phone }
-            </a>
+            <div className="flex flex-col items-center gap-3">
+              {phones.map((phone) => (
+                <a key={phone}
+                  href={`tel:${phone.replace(/[\s()-]/g, '')}`}
+                  className="inline-block bg-primary text-black px-8 py-3 rounded-lg font-bold hover:bg-primary/90 transition-colors"
+                >
+                  Call Us: { phone }
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>

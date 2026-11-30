@@ -27,7 +27,7 @@ import {
 } from "@/assets/svgs/FishingHook";
 import { Button } from "./ui/button";
 import {forwardRef} from "react";
-import {phone} from "@/app/utils/phone";
+import { phones } from "@/app/utils/phone";
 
 const tireServices = [
   {
@@ -370,15 +370,19 @@ export const Services = forwardRef((_props,ref)=> {
             <p className="text-xl text-gray-300 mb-6">
               Our team is standing by 24/7 to assist you
             </p>
-            <Button
-              size="lg"
-              className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6"
-            >
-              <Phone className="mr-2 h-5 w-5" />
-              <a href={`tel:${phone}`}>
-                Call {phone}
-              </a>
-            </Button>
+            <div className="flex flex-col items-center gap-3">
+              {phones.map((phone) => (
+                <Button key={phone}
+                  size="lg"
+                  className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6"
+                >
+                  <Phone className="mr-2 h-5 w-5" />
+                  <a href={`tel:${phone}`}>
+                    Call {phone}
+                  </a>
+                </Button>
+              ))}
+            </div>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
-import {phone} from "@/app/utils/phone";
+import { phones } from "@/app/utils/phone";
 import {email} from "@/app/data/email";
 
 export function Footer() {
@@ -84,7 +84,9 @@ export function Footer() {
               <li className="flex items-start gap-2">
                 <Phone className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                 <div>
-                  <a href={`tel:${phone}`}><div className="font-semibold">{phone}</div></a>
+                  {phones.map((phone) => (
+                    <a key={phone} href={`tel:${phone}`}><div className="font-semibold">{phone}</div></a>
+                  ))}
                   <div className="text-sm text-gray-400">24/7 Emergency Line</div>
                 </div>
               </li>

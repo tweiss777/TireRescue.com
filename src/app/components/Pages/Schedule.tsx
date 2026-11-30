@@ -5,7 +5,7 @@ import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@/a
 import {useForm} from "react-hook-form";
 import {CalendarIcon, Mail, Phone, Send} from "lucide-react";
 import {Button} from "@/app/components/ui/button";
-import {phone} from "@/app/utils/phone";
+import { phones } from "@/app/utils/phone";
 import {email} from "@/app/data/email";
 
 export default function Schedule() {
@@ -46,10 +46,14 @@ export default function Schedule() {
                     </div>
                     <div className="flex flex-col gap-3">
                         {/* Include phone number*/}
-                        <Button size="lg" className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6">
-                            <Phone className="mr-2 h-5 w-5"/>
-                            Call Now: {phone}
-                        </Button>
+                        {phones.map((phone) => (
+                          <Button key={phone} asChild size="lg" className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6">
+                              <a href={`tel:${phone.replace(/[\s()-]/g, '')}`}>
+                                <Phone className="mr-2 h-5 w-5"/>
+                                Call Now: {phone}
+                              </a>
+                          </Button>
+                        ))}
                         <Button size="lg" className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6">
                             <Mail className="mr-2 h-5 w-5"/>
                             Email {email}
