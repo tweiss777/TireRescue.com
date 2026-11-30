@@ -1,10 +1,11 @@
+import { Fragment } from "react";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { phones } from "@/app/utils/phone";
 import {email} from "@/app/data/email";
 
 export function Footer() {
   return (
-    <footer className="bg-black text-white">
+    <footer id="contact" className="bg-black text-white">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           {/* Company Info */}
@@ -84,8 +85,11 @@ export function Footer() {
               <li className="flex items-start gap-2">
                 <Phone className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                 <div>
-                  {phones.map((phone) => (
-                    <a key={phone} href={`tel:${phone}`}><div className="font-semibold">{phone}</div></a>
+                  {phones.map((phone, i) => (
+                    <Fragment key={phone}>
+                      {i > 0 && <span className="text-sm text-gray-400">or</span>}
+                      <a href={`tel:${phone}`}><div className="font-semibold">{phone}</div></a>
+                    </Fragment>
                   ))}
                   <div className="text-sm text-gray-400">24/7 Emergency Line</div>
                 </div>

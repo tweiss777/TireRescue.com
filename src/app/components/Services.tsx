@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 
 import {
   CircleDot,
@@ -371,16 +372,19 @@ export const Services = forwardRef((_props,ref)=> {
               Our team is standing by 24/7 to assist you
             </p>
             <div className="flex flex-col items-center gap-3">
-              {phones.map((phone) => (
-                <Button key={phone}
-                  size="lg"
-                  className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6"
-                >
-                  <Phone className="mr-2 h-5 w-5" />
-                  <a href={`tel:${phone}`}>
-                    Call {phone}
-                  </a>
-                </Button>
+              {phones.map((phone, i) => (
+                <Fragment key={phone}>
+                  {i > 0 && <span className="font-semibold">or</span>}
+                  <Button
+                    size="lg"
+                    className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6"
+                  >
+                    <Phone className="mr-2 h-5 w-5" />
+                    <a href={`tel:${phone}`}>
+                      Call {phone}
+                    </a>
+                  </Button>
+                </Fragment>
               ))}
             </div>
           </div>

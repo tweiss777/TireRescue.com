@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import {Form, FormField, FormItem, FormLabel, FormMessage, FormControl} from '@/app/components/ui/form'
 import {Input} from '@/app/components/ui/input'
 import {Textarea} from '@/app/components/ui/textarea'
@@ -46,13 +47,16 @@ export default function Schedule() {
                     </div>
                     <div className="flex flex-col gap-3">
                         {/* Include phone number*/}
-                        {phones.map((phone) => (
-                          <Button key={phone} asChild size="lg" className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6">
-                              <a href={`tel:${phone.replace(/[\s()-]/g, '')}`}>
-                                <Phone className="mr-2 h-5 w-5"/>
-                                Call Now: {phone}
-                              </a>
-                          </Button>
+                        {phones.map((phone, i) => (
+                          <Fragment key={phone}>
+                            {i > 0 && <span className="font-semibold text-center">or</span>}
+                            <Button asChild size="lg" className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6">
+                                <a href={`tel:${phone.replace(/[\s()-]/g, '')}`}>
+                                  <Phone className="mr-2 h-5 w-5"/>
+                                  Call Now: {phone}
+                                </a>
+                            </Button>
+                          </Fragment>
                         ))}
                         <Button size="lg" className="bg-primary text-black hover:bg-primary/90 text-lg px-8 py-6">
                             <Mail className="mr-2 h-5 w-5"/>

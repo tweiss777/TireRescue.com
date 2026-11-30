@@ -1,7 +1,6 @@
 import { Phone, Menu } from "lucide-react";
 import { Button } from "./ui/button";
 import {useState} from "react";
-import { phones } from "@/app/utils/phone";
 import { Link } from 'react-router'
 import { router } from '@/app/router'
 
@@ -74,14 +73,12 @@ export function Header() {
           {/* Contact */}
           <div className="hidden md:flex items-center gap-6">
             {renderMenu()}
-            <div className="flex flex-col gap-1">
-              {phones.map((phone) => (
-                <Button key={phone} className="bg-primary text-black hover:bg-primary/90">
-                  <Phone className="mr-2 h-4 w-4" />
-                  <a href={`tel:${phone}`} >Call Now: { phone }</a>
-                </Button>
-              ))}
-            </div>
+            <Button asChild className="bg-primary text-black hover:bg-primary/90">
+              <a href="#contact">
+                <Phone className="mr-2 h-4 w-4" />
+                Call Now
+              </a>
+            </Button>
           </div>
           <div className={`
   md:hidden absolute -z-1 top-16 left-0 right-0 bg-black p-4 shadow-lg

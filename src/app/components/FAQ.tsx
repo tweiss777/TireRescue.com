@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -126,13 +127,16 @@ export function FAQ() {
               Our friendly team is available 24/7 to answer any questions you may have
             </p>
             <div className="flex flex-col items-center gap-3">
-              {phones.map((phone) => (
-                <a key={phone}
-                  href={`tel:${phone.replace(/[\s()-]/g, '')}`}
-                  className="inline-block bg-primary text-black px-8 py-3 rounded-lg font-bold hover:bg-primary/90 transition-colors"
-                >
-                  Call Us: { phone }
-                </a>
+              {phones.map((phone, i) => (
+                <Fragment key={phone}>
+                  {i > 0 && <span className="font-semibold">or</span>}
+                  <a
+                    href={`tel:${phone.replace(/[\s()-]/g, '')}`}
+                    className="inline-block bg-primary text-black px-8 py-3 rounded-lg font-bold hover:bg-primary/90 transition-colors"
+                  >
+                    Call Us: { phone }
+                  </a>
+                </Fragment>
               ))}
             </div>
           </div>
