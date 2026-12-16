@@ -1,1 +1,1 @@
-export const phones = ['(718) 678-9203', '(646) 764-5362']
+export const phones = ['(646) 764-5362']
